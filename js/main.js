@@ -96,7 +96,7 @@
   }
 
   $("[data-padres]").innerHTML = (C.padres || [])
-    .map((g, i) => `<div class="family__group reveal" style="transition-delay:${i * 120}ms">${g.titulo ? `<h4>${esc(g.titulo)}</h4>` : ""}${namesHTML(g.nombres)}</div>`)
+    .map((g) => `<div class="godparents__item">${g.titulo ? `<h4>${esc(g.titulo)}</h4>` : ""}${namesHTML(g.nombres)}</div>`)
     .join("");
 
   $("[data-padrinos]").innerHTML = (C.padrinos || [])

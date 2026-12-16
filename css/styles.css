@@ -116,6 +116,7 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--white);
   text-align: center;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .pending {
@@ -507,6 +508,11 @@ button, input, select { font: inherit; color: inherit; }
 }
 .godparents__item .person { font-family: var(--f-script); font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.25; }
 .godparents__item .person .pending { font-size: .45em; vertical-align: middle; }
+
+/* Padres y madrinas, una tarjeta tras otra con menos separación */
+.parents { padding-bottom: 1.5rem; }
+.parents + .godparents { padding-top: 2.5rem; }
+.parents .section__title { font-size: clamp(1.5rem, 6.4vw, 2.2rem); }
 
 /* ---------- Lugares ---------- */
 .venues { display: grid; gap: 1.6rem; }

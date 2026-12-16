@@ -28,7 +28,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
 </head>
 <body class="is-locked">
 
@@ -151,9 +151,14 @@
     </section>
 
     <!-- Padres -->
-    <section class="section family" aria-labelledby="padres-title">
-      <h3 id="padres-title" class="section__title reveal">Con la bendición de nuestros padres</h3>
-      <div class="family__grid" data-padres></div>
+    <section class="section godparents parents" aria-labelledby="padres-title">
+      <div class="godparents__card reveal">
+        <span class="godparents__crown" aria-hidden="true">
+          <svg viewBox="0 0 64 32"><path d="M32 29C21 22 16 16.5 16 11a7 7 0 0 1 16-3.5A7 7 0 0 1 48 11c0 5.5-5 11-16 18Z"/><circle cx="6" cy="16" r="2"/><circle cx="58" cy="16" r="2"/></svg>
+        </span>
+        <h3 id="padres-title" class="section__title">Con la bendición de nuestros padres</h3>
+        <div class="godparents__list" data-padres></div>
+      </div>
     </section>
 
     <!-- Padrinos -->
@@ -251,7 +256,7 @@
     btn.addEventListener("click", openInvitation);
   })();
   </script>
-  <script src="js/event-config.js?v=7"></script>
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/event-config.js?v=8"></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>
