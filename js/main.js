@@ -32,6 +32,23 @@
     return `${h}:${m[2]} ${suf}`;
   }
 
+
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach((e) => e.classList.add("in-view")); window.__xvRevealReady = true; return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => io.observe(e));
+    window.__xvRevealReady = true;
+  }
+
+  // Lo que ocurre al abrir la invitación (el botón se maneja en index.html)
+  const onOpenHandlers = [() => setTimeout(initReveal, 650)];
+  function runOpen() { onOpenHandlers.forEach((fn) => { try { fn(); } catch (err) { console.error(err); } }); }
+  if (document.body.classList.contains("is-open")) setTimeout(runOpen, 0);
+  else document.addEventListener("xv:open", runOpen, { once: true });
+
   const ev = C.evento || {};
   const hasDate = !isPending(ev.fecha) && /^\d{4}-\d{2}-\d{2}$/.test(ev.fecha);
   const hasTime = !isPending(ev.hora) && /^\d{1,2}:\d{2}$/.test(ev.hora);
@@ -272,7 +289,7 @@
   const hasMusic = !isPending(music.archivo);
   if (hasMusic) {
     audio.src = music.archivo;
-    audio.volume = Math.max(0, Math.min(1, music.volumen ?? 0.5));
+    audio.volume = Math.max(0, Math.min(1, (typeof music.volumen === "number" ? music.volumen : 0.5)));
   }
   function setPlaying(on) {
     musicBtn.classList.toggle("is-playing", on);
@@ -282,31 +299,11 @@
     if (audio.paused) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     else { audio.pause(); setPlaying(false); }
   });
-
-  /* ---------- Animación al desplazarse ---------- */
-  function initReveal() {
-    const els = $$(".reveal");
-    if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach((e) => e.classList.add("in-view")); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-    els.forEach((e) => io.observe(e));
-  }
-
-  /* ---------- Abrir invitación ---------- */
-  const welcome = $("#welcome");
-  const main = $("#invitation");
-  $("#openBtn").addEventListener("click", () => {
-    welcome.classList.add("is-opening");
-    main.setAttribute("aria-hidden", "false");
-    main.classList.add("is-visible");
-    document.body.classList.remove("is-locked");
-    window.scrollTo(0, 0);
-    setTimeout(initReveal, 650);
-    if (hasMusic) {
-      musicBtn.hidden = false;
-      if (music.reproducirAlAbrir !== false) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
-    setTimeout(() => { welcome.style.display = "none"; }, 1800);
+  onOpenHandlers.push(() => {
+    if (!hasMusic) return;
+    musicBtn.hidden = false;
+    if (music.reproducirAlAbrir !== false) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   });
+
+
 })();

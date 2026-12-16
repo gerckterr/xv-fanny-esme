@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body class="is-locked">
 
@@ -214,7 +214,37 @@
   </button>
   <audio id="bgMusic" loop preload="none"></audio>
 
-  <script src="js/event-config.js"></script>
-  <script src="js/main.js" defer></script>
+  <!-- Apertura de la invitación: va aquí directo para que el botón funcione
+       aunque el resto del código tarde en cargar o falle. -->
+  <script>
+  (function () {
+    var btn = document.getElementById("openBtn");
+    function openInvitation() {
+      var body = document.body;
+      if (body.classList.contains("is-open")) return;
+      body.classList.add("is-open");
+      var w = document.getElementById("welcome"), m = document.getElementById("invitation");
+      w.classList.add("is-opening");
+      m.setAttribute("aria-hidden", "false");
+      m.classList.add("is-visible");
+      body.classList.remove("is-locked");
+      window.scrollTo(0, 0);
+      setTimeout(function () { w.style.display = "none"; }, 1800);
+      // Si las animaciones de desplazamiento no se activan, mostrar todo igual
+      setTimeout(function () {
+        if (!window.__xvRevealReady) {
+          var els = document.querySelectorAll(".reveal");
+          for (var i = 0; i < els.length; i++) els[i].classList.add("in-view");
+        }
+      }, 1500);
+      var ev;
+      try { ev = new Event("xv:open"); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("xv:open", true, true); }
+      document.dispatchEvent(ev);
+    }
+    btn.addEventListener("click", openInvitation);
+  })();
+  </script>
+  <script src="js/event-config.js?v=7"></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>
