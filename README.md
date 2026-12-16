@@ -10,7 +10,7 @@ xv-fanny-esme/
 ├── css/styles.css        ← diseño: colores, tipografías, animaciones
 ├── js/
 │   ├── event-config.js   ← ★ AQUÍ SE EDITAN TODOS LOS DATOS ★
-│   └── main.js           ← lógica: contador, partículas, música, WhatsApp…
+│   └── main.js           ← lógica: contador, partículas, música, calendario…
 └── assets/
     ├── fonts/            ← tipografías alojadas localmente (carga rápida)
     ├── img/              ← foto de las festejadas, favicon, imagen para WhatsApp
@@ -26,10 +26,9 @@ Abre `js/event-config.js` y reemplaza cada `"PENDIENTE"` por el dato real. Lo qu
 | Fecha | `evento.fecha` | `"2027-03-20"` (AAAA-MM-DD) |
 | Hora (para el contador) | `evento.hora` | `"19:00"` (24 h) |
 | Padres | `padres[...]` | un grupo por festejada, o uno solo si los comparten |
-| Padrinos | `padrinos[...]` | agrega tantos bloques como roles haya |
+| Padrinos / madrinas | `tituloPadrinos`, `padrinos[...]` | agrega tantos bloques como roles haya |
 | Templo, dirección y hora de misa | `ceremonia` | |
 | Salón, dirección y horario | `recepcion` | |
-| WhatsApp para confirmar | `confirmacion.telefonoWhatsApp` | `"525512345678"` (52 + 10 dígitos) |
 
 **Ubicaciones:** si dejas `mapsUrl` vacío, el botón busca automáticamente el lugar por nombre y dirección. Para mayor precisión, abre el lugar en Google Maps → *Compartir* → *Copiar vínculo* y pégalo en `mapsUrl`.
 

@@ -54,7 +54,8 @@
   /* ---------- Campos simples ---------- */
   $$("[data-field]").forEach((el) => {
     const v = get(el.dataset.field);
-    if (el.dataset.field === "festejadas.frase") { el.textContent = v || ""; return; }
+    if (["festejadas.frase", "festejadas.nombresCompletos"].includes(el.dataset.field)) { el.textContent = v || ""; return; }
+    if (el.dataset.field === "tituloPadrinos") { if (!isPending(v)) el.textContent = v; return; }
     if (isPending(v)) { el.innerHTML = pendingHTML(); return; }
     el.textContent = el.dataset.format === "time" ? formatTime(v) : v;
   });
@@ -88,11 +89,11 @@
   }
 
   $("[data-padres]").innerHTML = (C.padres || [])
-    .map((g, i) => `<div class="family__group reveal" style="transition-delay:${i * 120}ms"><h4>${esc(g.titulo || "")}</h4>${namesHTML(g.nombres)}</div>`)
+    .map((g, i) => `<div class="family__group reveal" style="transition-delay:${i * 120}ms">${g.titulo ? `<h4>${esc(g.titulo)}</h4>` : ""}${namesHTML(g.nombres)}</div>`)
     .join("");
 
   $("[data-padrinos]").innerHTML = (C.padrinos || [])
-    .map((g) => `<div class="godparents__item"><h4>${esc(g.rol || "")}</h4>${namesHTML(g.nombres)}</div>`)
+    .map((g) => `<div class="godparents__item">${g.rol ? `<h4>${esc(g.rol)}</h4>` : ""}${namesHTML(g.nombres)}</div>`)
     .join("");
 
   /* ---------- Google Maps ---------- */
@@ -101,7 +102,7 @@
     const place = v.templo || v.salon;
     let url = v.mapsUrl && v.mapsUrl.trim();
     if (!url) {
-      const q = [place, v.direccion].filter((x) => !isPending(x)).join(", ");
+      const q = [place, v.direccion, "México"].filter((x) => !isPending(x)).join(", ");
       if (!isPending(v.direccion)) url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
     }
     if (url) a.href = url;
@@ -138,29 +139,6 @@
     calBtn.disabled = true;
     calBtn.querySelector("span").textContent = "Fecha por confirmar";
   }
-
-  /* ---------- Confirmación por WhatsApp ---------- */
-  const rsvp = C.confirmacion || {};
-  const phone = String(rsvp.telefonoWhatsApp || "").replace(/\D/g, "");
-  const rsvpForm = $("[data-rsvp-form]");
-  const rsvpBtn = $("[data-rsvp-btn]");
-  if (!isPending(rsvp.fechaLimite)) {
-    $("[data-rsvp-note]").textContent = `Por favor confirma antes del ${rsvp.fechaLimite}. Tu presencia hará esta noche aún más especial.`;
-  }
-  if (isPending(rsvp.telefonoWhatsApp) || phone.length < 10) {
-    rsvpBtn.disabled = true;
-    rsvpBtn.querySelector("span").textContent = "Teléfono pendiente";
-  }
-  rsvpForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (rsvpBtn.disabled) return;
-    const name = rsvpForm.nombre.value.trim();
-    if (!name) { rsvpForm.nombre.classList.add("invalid"); rsvpForm.nombre.focus(); return; }
-    rsvpForm.nombre.classList.remove("invalid");
-    const n = rsvpForm.personas.value;
-    const text = `${rsvp.mensaje || "¡Hola! Confirmo mi asistencia."}\n\nNombre: ${name}\nNúmero de personas: ${n}`;
-    openLink(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
-  });
 
   /* ---------- Contador regresivo ---------- */
   const cdEls = { days: $('[data-cd="days"]'), hours: $('[data-cd="hours"]'), minutes: $('[data-cd="minutes"]'), seconds: $('[data-cd="seconds"]') };

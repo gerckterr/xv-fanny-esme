@@ -19,6 +19,8 @@ window.EVENT_CONFIG = {
   festejadas: {
     nombre1: "Fanny",
     nombre2: "Esme",
+    // Nombres completos (aparecen debajo de los nombres en la portada). Déjalo "" para ocultarlo.
+    nombresCompletos: "Estefanía y Esmeralda Ramírez",
     // Mensaje principal de la sección de presentación
     mensaje:
       "Con la bendición de Dios y el amor de nuestras familias, tenemos el honor de invitarte a celebrar nuestros XV años.",
@@ -27,7 +29,7 @@ window.EVENT_CONFIG = {
     // Fotografía principal. Ejemplo: "assets/img/festejadas.jpg"
     foto: "PENDIENTE",
     // Texto alternativo de la foto (accesibilidad)
-    fotoAlt: "Fanny y Esme",
+    fotoAlt: "Estefanía y Esmeralda Ramírez",
   },
 
   /* ---------- FECHA Y HORA DEL EVENTO ----------
@@ -37,43 +39,41 @@ window.EVENT_CONFIG = {
      zonaHoraria: desfase respecto a UTC. Ciudad de México = "-06:00"   */
   evento: {
     fecha: "PENDIENTE",
-    hora: "PENDIENTE",
+    hora: "13:00",              // inicio de la misa
     zonaHoraria: "-06:00",
-    // Duración aproximada (horas) para el recordatorio en Google Calendar
-    duracionHoras: 6,
+    // Duración aproximada (horas) del bloque en Google Calendar (13:00 + 11 h = medianoche)
+    duracionHoras: 11,
     // Mensaje que sustituye al contador cuando llega el gran día
     mensajeDiaDelEvento: "¡Hoy es la noche mágica! Te esperamos para celebrar juntos.",
   },
 
   /* ---------- PADRES ----------
-     Un grupo por festejada. Si Fanny y Esme comparten padres,
-     deja un solo grupo y en "titulo" escribe "Nuestros padres".     */
+     Un grupo por familia. "titulo" es opcional (déjalo "" para ocultarlo).
+     Si cada festejada tuviera padres distintos, agrega otro grupo.   */
   padres: [
     {
-      titulo: "Padres de Fanny",
-      nombres: ["PENDIENTE", "PENDIENTE"],
-    },
-    {
-      titulo: "Padres de Esme",
-      nombres: ["PENDIENTE", "PENDIENTE"],
+      titulo: "",
+      nombres: ["Francisco Ramírez", "Luz Ortíz"],
     },
   ],
 
-  /* ---------- PADRINOS ----------
-     Agrega o quita bloques según necesites. Ejemplos de "rol":
-     "Padrinos de velación", "Padrinos de anillo", "Padrinos de pastel"… */
+  /* ---------- PADRINOS / MADRINAS ----------
+     tituloSeccion: encabezado de la tarjeta destacada.
+     Agrega bloques si hay padrinos con un rol específico, por ejemplo
+     { rol: "Padrinos de anillo", nombres: ["…", "…"] }. "rol" puede ir vacío. */
+  tituloPadrinos: "Nuestras madrinas",
   padrinos: [
     {
-      rol: "Padrinos de velación",
-      nombres: ["PENDIENTE", "PENDIENTE"],
+      rol: "",
+      nombres: ["Noemí Martínez", "Karen Gaytán"],
     },
   ],
 
   /* ---------- CEREMONIA RELIGIOSA ---------- */
   ceremonia: {
-    templo: "PENDIENTE",
-    direccion: "PENDIENTE",
-    horaMisa: "PENDIENTE",        // ejemplo "17:00" o "5:00 p.m."
+    templo: "Parroquia San Francisco de Asís",
+    direccion: "16 de Julio 304, San Francisco, C.P. 37295",
+    horaMisa: "13:00",            // formato 24 h → se muestra "1:00 p.m."
     // Opcional: pega aquí el enlace de Google Maps (botón "Compartir").
     // Si lo dejas vacío, se buscará automáticamente con templo + dirección.
     mapsUrl: "",
@@ -81,20 +81,10 @@ window.EVENT_CONFIG = {
 
   /* ---------- RECEPCIÓN ---------- */
   recepcion: {
-    salon: "PENDIENTE",
-    direccion: "PENDIENTE",
-    horario: "PENDIENTE",         // ejemplo "20:00 a 2:00 h"
+    salon: "Long Beach",
+    direccion: "Fraccionamiento Paraíso Real, C.P. 37294",
+    horario: "16:00",             // formato 24 h → se muestra "4:00 p.m."
     mapsUrl: "",
-  },
-
-  /* ---------- CONFIRMACIÓN POR WHATSAPP ----------
-     Número con código de país, SOLO dígitos, sin "+" ni espacios.
-     México: 52 + 10 dígitos  →  ejemplo "525512345678"          */
-  confirmacion: {
-    telefonoWhatsApp: "PENDIENTE",
-    // Fecha límite opcional, en texto libre. Ejemplo: "1 de marzo"
-    fechaLimite: "",
-    mensaje: "¡Hola! Quiero confirmar mi asistencia a los XV años de Fanny & Esme.",
   },
 
   /* ---------- CÓDIGO DE VESTIMENTA (opcional) ----------

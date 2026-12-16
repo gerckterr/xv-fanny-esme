@@ -8,7 +8,7 @@
   <!-- Título y vista previa al compartir por WhatsApp / redes.
        WhatsApp NO lee event-config.js: si cambias los nombres, edítalos también aquí. -->
   <title>XV Años · Fanny &amp; Esme</title>
-  <meta name="claude:search" content="Invitación digital de XV años con pantalla de bienvenida, vestido de quinceañera azul cielo con brillos y partículas sobre fondo negro. Incluye contador regresivo, padres, padrinos, ceremonia, recepción con mapas y confirmación por WhatsApp." />
+  <meta name="claude:search" content="Invitación digital de XV años con pantalla de bienvenida, vestido de quinceañera azul cielo con brillos y partículas sobre fondo negro. Incluye contador regresivo, padres, padrinos, ceremonia y recepción con mapas." />
   <meta name="description" content="Estás invitado a celebrar una noche mágica: los XV años de Fanny &amp; Esme." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="XV Años · Fanny &amp; Esme" />
@@ -113,6 +113,7 @@
         <p class="eyebrow reveal">Te invitamos a celebrar nuestros</p>
         <p class="xv reveal">XV <span>Años</span></p>
         <h2 class="names names--hero reveal" data-names><span class="nm">Fanny</span> <span class="amp">&amp;</span> <span class="nm">Esme</span></h2>
+        <p class="hero__fullnames reveal" data-field="festejadas.nombresCompletos"></p>
         <p class="hero__phrase reveal" data-field="festejadas.frase"></p>
         <div class="ornament reveal" aria-hidden="true"><span></span><i>✦</i><span></span></div>
         <p class="hero__date reveal" data-date-long></p>
@@ -163,7 +164,7 @@
         <span class="godparents__crown" aria-hidden="true">
           <svg viewBox="0 0 64 32"><path d="M4 28L10 8l12 12L32 2l10 18L54 8l6 20Z"/><circle cx="10" cy="7" r="2.2"/><circle cx="32" cy="2.5" r="2.4"/><circle cx="54" cy="7" r="2.2"/></svg>
         </span>
-        <h3 id="padrinos-title" class="section__title">Nuestros padrinos</h3>
+        <h3 id="padrinos-title" class="section__title" data-field="tituloPadrinos">Nuestros padrinos</h3>
         <div class="godparents__list" data-padrinos></div>
       </div>
     </section>
@@ -205,29 +206,6 @@
       <p class="dresscode__value reveal" data-field="vestimenta"></p>
     </section>
 
-    <!-- Confirmación -->
-    <section class="section rsvp" aria-labelledby="rsvp-title">
-      <div class="rsvp__card reveal">
-        <h3 id="rsvp-title" class="section__title">Confirma tu asistencia</h3>
-        <p class="rsvp__note" data-rsvp-note>Tu presencia hará esta noche aún más especial.</p>
-        <form class="rsvp__form" data-rsvp-form novalidate>
-          <label class="field">
-            <span>Tu nombre</span>
-            <input type="text" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required />
-          </label>
-          <label class="field field--small">
-            <span>Personas</span>
-            <select name="personas">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-            </select>
-          </label>
-          <button class="btn btn--whatsapp" type="submit" data-rsvp-btn>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-1-1 .8a4 4 0 0 1-2.4-2.4l.8-1-1-1.8Z"/></svg>
-            <span>Confirmar por WhatsApp</span>
-          </button>
-        </form>
-      </div>
-    </section>
 
     <footer class="footer">
       <div class="dress dress--small" data-dress aria-hidden="true">
