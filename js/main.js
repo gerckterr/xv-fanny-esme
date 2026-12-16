@@ -71,16 +71,6 @@
     dateEl.innerHTML = pendingHTML("Fecha por confirmar");
   }
 
-  /* ---------- Foto ---------- */
-  if (!isPending(f.foto)) {
-    const img = new Image();
-    img.src = f.foto;
-    img.alt = f.fotoAlt || `${f.nombre1} y ${f.nombre2}`;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.onload = () => { const box = $("[data-photo]"); box.innerHTML = ""; box.appendChild(img); };
-  }
-
   /* ---------- Listas de nombres ---------- */
   function namesHTML(list) {
     const arr = (Array.isArray(list) ? list : [list]).filter((x) => x !== undefined);

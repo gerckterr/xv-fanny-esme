@@ -433,31 +433,7 @@ button, input, select { font: inherit; color: inherit; }
   text-shadow: 0 0 24px rgba(143, 211, 255, .6);
 }
 
-/* ---------- Presentación / foto ---------- */
-.photo { margin: 0 auto 2.2rem; width: min(78vw, 340px); }
-.photo__arch {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 18px 18px;
-  overflow: hidden;
-  padding: 6px;
-  background: linear-gradient(160deg, #ffffff, #8f9aa6 30%, #8fd3ff 55%, #cfd6de 80%, #ffffff);
-  box-shadow: 0 0 50px -10px rgba(143, 211, 255, .55);
-}
-.photo__arch img, .photo__placeholder {
-  width: 100%; height: 100%;
-  border-radius: 999px 999px 13px 13px;
-  object-fit: cover;
-}
-.photo__placeholder {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
-  background: radial-gradient(circle at 50% 35%, #12243a, #070b12 75%);
-  color: var(--text-dim);
-  font-size: .85rem;
-  padding: 1.5rem;
-}
-.photo__placeholder svg { width: 44px; height: 44px; fill: none; stroke: var(--sky); stroke-width: 1.2; opacity: .8; }
-.photo__placeholder small { color: var(--sky); letter-spacing: .2em; text-transform: uppercase; font-size: .65rem; }
+/* ---------- Presentación ---------- */
 .intro__msg {
   margin: 0 auto;
   max-width: 30ch;

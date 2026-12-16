@@ -13,7 +13,7 @@ xv-fanny-esme/
 │   └── main.js           ← lógica: contador, partículas, música, calendario…
 └── assets/
     ├── fonts/            ← tipografías alojadas localmente (carga rápida)
-    ├── img/              ← foto de las festejadas, favicon, imagen para WhatsApp
+    ├── img/              ← favicon e imagen para WhatsApp
     └── audio/            ← canción de fondo (opcional)
 ```
 
@@ -31,8 +31,6 @@ Abre `js/event-config.js` y reemplaza cada `"PENDIENTE"` por el dato real. Lo qu
 | Salón, dirección y horario | `recepcion` | |
 
 **Ubicaciones:** si dejas `mapsUrl` vacío, el botón busca automáticamente el lugar por nombre y dirección. Para mayor precisión, abre el lugar en Google Maps → *Compartir* → *Copiar vínculo* y pégalo en `mapsUrl`.
-
-**Fotografía:** copia la foto en `assets/img/` (por ejemplo `festejadas.jpg`) y escribe `foto: "assets/img/festejadas.jpg"`. Para que cargue rápido, usa JPG o WebP de unos 1200 px de alto y menos de 400 KB (puedes comprimirla en squoosh.app). Se recorta automáticamente en el marco de arco (proporción 4:5).
 
 **Música:** copia un `.mp3` en `assets/audio/` y escribe su ruta en `musica.archivo`. El botón flotante solo aparece si hay música. Los navegadores únicamente permiten sonido después de que el invitado toca la pantalla, por eso inicia al tocar “Abrir invitación”. Usa música de la que tengas derecho de uso.
 

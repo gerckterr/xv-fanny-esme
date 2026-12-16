@@ -9,8 +9,8 @@
    • No borres las comas al final de cada línea.
    • Todo lo que diga  "PENDIENTE"  todavía no tiene dato real.
      Mientras siga así, en la invitación aparecerá como "Por confirmar".
-   • Las rutas de fotos y música son relativas a la carpeta del proyecto,
-     por ejemplo: "assets/img/festejadas.jpg"
+   • La ruta de la música es relativa a la carpeta del proyecto,
+     por ejemplo: "assets/audio/cancion.mp3"
    ===================================================================== */
 
 window.EVENT_CONFIG = {
@@ -25,11 +25,7 @@ window.EVENT_CONFIG = {
     mensaje:
       "Con la bendición de Dios y el amor de nuestras familias, tenemos el honor de invitarte a celebrar nuestros XV años.",
     // Frase corta opcional bajo los nombres (déjala vacía "" si no la quieres)
-    frase: "Una noche mágica para recordar por siempre",
-    // Fotografía principal. Ejemplo: "assets/img/festejadas.jpg"
-    foto: "PENDIENTE",
-    // Texto alternativo de la foto (accesibilidad)
-    fotoAlt: "Estefanía y Esmeralda Ramírez",
+    frase: "Una tarde mágica para recordar por siempre",
   },
 
   /* ---------- FECHA Y HORA DEL EVENTO ----------
@@ -38,13 +34,13 @@ window.EVENT_CONFIG = {
      hora:  formato 24 h HH:MM   →  ejemplo "19:00"
      zonaHoraria: desfase respecto a UTC. Ciudad de México = "-06:00"   */
   evento: {
-    fecha: "PENDIENTE",
+    fecha: "2027-05-01",
     hora: "13:00",              // inicio de la misa
     zonaHoraria: "-06:00",
     // Duración aproximada (horas) del bloque en Google Calendar (13:00 + 11 h = medianoche)
     duracionHoras: 11,
     // Mensaje que sustituye al contador cuando llega el gran día
-    mensajeDiaDelEvento: "¡Hoy es la noche mágica! Te esperamos para celebrar juntos.",
+    mensajeDiaDelEvento: "¡Hoy es la tarde mágica! Te esperamos para celebrar juntos.",
   },
 
   /* ---------- PADRES ----------
