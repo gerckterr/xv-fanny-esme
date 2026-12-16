@@ -40,8 +40,9 @@ Abre `js/event-config.js` y reemplaza cada `"PENDIENTE"` por el dato real. Lo qu
 
 WhatsApp no ejecuta JavaScript, así que el título, la descripción y la imagen del enlace se leen de las etiquetas `<meta>` al inicio de `index.html`. La imagen es `assets/img/og-image.jpg` (1200 × 630).
 
-Cuando ya tengas la dirección final, cambia `content="assets/img/og-image.jpg"` por la URL completa, por ejemplo
-`https://TU-USUARIO.github.io/xv-fanny-esme/assets/img/og-image.jpg`. Algunas apps solo muestran la imagen con la URL completa.
+Las etiquetas ya usan la dirección completa `https://gerckterr.github.io/xv-fanny-esme/`. Si cambias el nombre del repositorio o la cuenta, actualiza esas URL.
+
+WhatsApp guarda la vista previa de cada enlace. Si cambias la imagen, súbele el número (`og-image.jpg?v=3`) y comparte el enlace con un parámetro nuevo, por ejemplo `…/xv-fanny-esme/?v=3`, para que vuelva a leerla.
 
 ## 3. Probar en tu computadora
 
