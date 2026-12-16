@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070c" />
+
+  <!-- Título y vista previa al compartir por WhatsApp / redes.
+       WhatsApp NO lee event-config.js: si cambias los nombres, edítalos también aquí. -->
+  <title>XV Años · Fanny &amp; Esme</title>
+  <meta name="claude:search" content="Invitación digital de XV años con pantalla de bienvenida, vestido de quinceañera azul cielo con brillos y partículas sobre fondo negro. Incluye contador regresivo, padres, padrinos, ceremonia, recepción con mapas y confirmación por WhatsApp." />
+  <meta name="description" content="Estás invitado a celebrar una noche mágica: los XV años de Fanny &amp; Esme." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XV Años · Fanny &amp; Esme" />
+  <meta property="og:description" content="Estás invitado a celebrar una noche mágica." />
+  <meta property="og:image" content="assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+
+  <!-- Partículas brillantes (fondo de toda la invitación) -->
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+
+  <!-- Vestido reutilizable (definido una vez, usado en bienvenida y portada) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gSkirt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9f1ff" />
+        <stop offset=".35" stop-color="#9fd6f6" />
+        <stop offset=".75" stop-color="#5eaee0" />
+        <stop offset="1" stop-color="#2f7db4" />
+      </linearGradient>
+      <linearGradient id="gTulle" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".55" />
+        <stop offset=".5" stop-color="#bfe6ff" stop-opacity=".15" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".4" />
+      </linearGradient>
+      <linearGradient id="gBodice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eaf7ff" />
+        <stop offset="1" stop-color="#7cc3ec" />
+      </linearGradient>
+      <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8f9aa6" />
+        <stop offset=".5" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#8f9aa6" />
+      </linearGradient>
+      <radialGradient id="gGlow" cx=".5" cy=".55" r=".5">
+        <stop offset="0" stop-color="#8fd3ff" stop-opacity=".55" />
+        <stop offset="1" stop-color="#8fd3ff" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="clipDress">
+        <path d="M84 46C88 40 95 41 100 50C105 41 112 40 116 46L114 70C113 85 112 94 112 102C126 140 160 190 192 238Q170 258 148 246Q124 262 100 250Q76 262 52 246Q30 258 8 238C40 190 74 140 88 102C88 94 87 85 86 70Z" />
+      </clipPath>
+      <symbol id="dress" viewBox="0 0 200 270">
+        <ellipse cx="100" cy="160" rx="100" ry="110" fill="url(#gGlow)" />
+        <!-- Falda -->
+        <path d="M88 102L112 102C126 140 160 190 192 238Q170 258 148 246Q124 262 100 250Q76 262 52 246Q30 258 8 238C40 190 74 140 88 102Z" fill="url(#gSkirt)" />
+        <!-- Capa de tul -->
+        <path d="M90 104L110 104C120 140 146 186 176 232Q158 246 138 238Q118 252 100 242Q82 252 62 238Q42 246 24 232C54 186 80 140 90 104Z" fill="url(#gTulle)" />
+        <!-- Pliegues -->
+        <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width=".8">
+          <path d="M96 106Q84 180 52 246" />
+          <path d="M100 106Q100 180 100 250" />
+          <path d="M104 106Q116 180 148 246" />
+          <path d="M92 108Q66 170 24 236" />
+          <path d="M108 108Q134 170 176 236" />
+        </g>
+        <!-- Corset -->
+        <path d="M84 46C88 40 95 41 100 50C105 41 112 40 116 46L114 70C113 85 112 94 112 104L88 104C88 94 87 85 86 70Z" fill="url(#gBodice)" />
+        <path d="M100 52V102M93 56Q94 80 93 102M107 56Q106 80 107 102" stroke="#ffffff" stroke-opacity=".35" stroke-width=".6" fill="none" />
+        <!-- Tirantes de cristal -->
+        <path d="M86 46Q82 30 88 18M114 46Q118 30 112 18" stroke="url(#gSilver)" stroke-width=".9" fill="none" stroke-dasharray="1.2 2" stroke-linecap="round" />
+        <!-- Cinturón de pedrería -->
+        <path d="M87 103Q100 108 113 103" stroke="url(#gSilver)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <!-- Contorno plateado -->
+        <path d="M84 46C88 40 95 41 100 50C105 41 112 40 116 46L114 70C113 85 112 94 112 102C126 140 160 190 192 238Q170 258 148 246Q124 262 100 250Q76 262 52 246Q30 258 8 238C40 190 74 140 88 102C88 94 87 85 86 70Z" fill="none" stroke="url(#gSilver)" stroke-width=".7" stroke-opacity=".8" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= PANTALLA DE BIENVENIDA ================= -->
+  <section id="welcome" class="welcome" aria-label="Bienvenida">
+    <div class="welcome__inner">
+      <div class="dress dress--welcome" data-dress>
+        <svg viewBox="0 0 200 270" role="img" aria-label="Vestido de quinceañera azul cielo con brillos">
+          <use href="#dress" />
+          <g class="dress__gems" clip-path="url(#clipDress)"></g>
+        </svg>
+      </div>
+      <p class="eyebrow">Mis XV Años</p>
+      <h1 class="names" data-names><span class="nm">Fanny</span> <span class="amp">&amp;</span> <span class="nm">Esme</span></h1>
+      <p class="welcome__text">Estás invitado a celebrar una noche mágica</p>
+      <button id="openBtn" class="btn btn--primary btn--pulse" type="button">
+        <span>Abrir invitación</span>
+      </button>
+    </div>
+    <div class="burst" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= INVITACIÓN ================= -->
+  <main id="invitation" class="invitation" aria-hidden="true">
+
+    <!-- Portada -->
+    <header class="hero section">
+      <div class="hero__frame">
+        <p class="eyebrow reveal">Te invitamos a celebrar nuestros</p>
+        <p class="xv reveal">XV <span>Años</span></p>
+        <h2 class="names names--hero reveal" data-names><span class="nm">Fanny</span> <span class="amp">&amp;</span> <span class="nm">Esme</span></h2>
+        <p class="hero__phrase reveal" data-field="festejadas.frase"></p>
+        <div class="ornament reveal" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <p class="hero__date reveal" data-date-long></p>
+      </div>
+      <a href="#countdown" class="scroll-cue" aria-label="Desplázate hacia abajo"><span></span></a>
+    </header>
+
+    <!-- Contador regresivo -->
+    <section id="countdown" class="section countdown" aria-labelledby="cd-title">
+      <h3 id="cd-title" class="section__title reveal">Faltan</h3>
+      <p class="countdown__tag reveal" data-cd-tag hidden></p>
+      <div class="countdown__grid reveal" data-cd-grid>
+        <div class="cd-box"><span class="cd-num" data-cd="days">00</span><span class="cd-lbl">Días</span></div>
+        <div class="cd-box"><span class="cd-num" data-cd="hours">00</span><span class="cd-lbl">Horas</span></div>
+        <div class="cd-box"><span class="cd-num" data-cd="minutes">00</span><span class="cd-lbl">Minutos</span></div>
+        <div class="cd-box"><span class="cd-num" data-cd="seconds">00</span><span class="cd-lbl">Segundos</span></div>
+      </div>
+      <p class="countdown__done" data-cd-done hidden></p>
+      <button class="btn btn--ghost reveal" type="button" data-calendar>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+        <span>Agregar al calendario</span>
+      </button>
+    </section>
+
+    <!-- Presentación -->
+    <section class="section intro" aria-label="Presentación">
+      <figure class="photo reveal">
+        <div class="photo__arch" data-photo>
+          <div class="photo__placeholder">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+            <span>Fotografía de las festejadas</span>
+            <small>Por agregar</small>
+          </div>
+        </div>
+      </figure>
+      <p class="intro__msg reveal" data-field="festejadas.mensaje"></p>
+    </section>
+
+    <!-- Padres -->
+    <section class="section family" aria-labelledby="padres-title">
+      <h3 id="padres-title" class="section__title reveal">Con la bendición de nuestros padres</h3>
+      <div class="family__grid" data-padres></div>
+    </section>
+
+    <!-- Padrinos -->
+    <section class="section godparents" aria-labelledby="padrinos-title">
+      <div class="godparents__card reveal">
+        <span class="godparents__crown" aria-hidden="true">
+          <svg viewBox="0 0 64 32"><path d="M4 28L10 8l12 12L32 2l10 18L54 8l6 20Z"/><circle cx="10" cy="7" r="2.2"/><circle cx="32" cy="2.5" r="2.4"/><circle cx="54" cy="7" r="2.2"/></svg>
+        </span>
+        <h3 id="padrinos-title" class="section__title">Nuestros padrinos</h3>
+        <div class="godparents__list" data-padrinos></div>
+      </div>
+    </section>
+
+    <!-- Ceremonia y recepción -->
+    <section class="section venues" aria-label="Lugares del evento">
+      <article class="venue reveal">
+        <div class="venue__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4v8M20 8h8M24 12l-10 9v23h20V21Z"/><path d="M14 44H6V28l8-6M34 44h8V28l-8-6"/><path d="M20 44v-9a4 4 0 0 1 8 0v9"/><circle cx="24" cy="24" r="3"/></svg>
+        </div>
+        <h3 class="venue__title">Ceremonia religiosa</h3>
+        <p class="venue__name" data-field="ceremonia.templo"></p>
+        <p class="venue__time"><span class="lbl">Misa</span> <span data-field="ceremonia.horaMisa" data-format="time"></span></p>
+        <p class="venue__addr" data-field="ceremonia.direccion"></p>
+        <a class="btn btn--primary" data-maps="ceremonia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>Ver ubicación</span>
+        </a>
+      </article>
+
+      <article class="venue reveal">
+        <div class="venue__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 6h12l-1 12a5 5 0 0 1-10 0Z"/><path d="M16 23v15M11 40h10"/><path d="M26 6h12l-1 12a5 5 0 0 1-10 0Z"/><path d="M32 23v15M27 40h10"/><path d="M22 3l2-2M26 3l2 1"/></svg>
+        </div>
+        <h3 class="venue__title">Recepción</h3>
+        <p class="venue__name" data-field="recepcion.salon"></p>
+        <p class="venue__time"><span class="lbl">Horario</span> <span data-field="recepcion.horario" data-format="time"></span></p>
+        <p class="venue__addr" data-field="recepcion.direccion"></p>
+        <a class="btn btn--primary" data-maps="recepcion" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>Ver ubicación</span>
+        </a>
+      </article>
+    </section>
+
+    <!-- Vestimenta (se oculta si está vacío en la configuración) -->
+    <section class="section dresscode" data-dresscode hidden aria-labelledby="dc-title">
+      <h3 id="dc-title" class="section__title reveal">Código de vestimenta</h3>
+      <p class="dresscode__value reveal" data-field="vestimenta"></p>
+    </section>
+
+    <!-- Confirmación -->
+    <section class="section rsvp" aria-labelledby="rsvp-title">
+      <div class="rsvp__card reveal">
+        <h3 id="rsvp-title" class="section__title">Confirma tu asistencia</h3>
+        <p class="rsvp__note" data-rsvp-note>Tu presencia hará esta noche aún más especial.</p>
+        <form class="rsvp__form" data-rsvp-form novalidate>
+          <label class="field">
+            <span>Tu nombre</span>
+            <input type="text" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required />
+          </label>
+          <label class="field field--small">
+            <span>Personas</span>
+            <select name="personas">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </label>
+          <button class="btn btn--whatsapp" type="submit" data-rsvp-btn>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-1-1 .8a4 4 0 0 1-2.4-2.4l.8-1-1-1.8Z"/></svg>
+            <span>Confirmar por WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="dress dress--small" data-dress aria-hidden="true">
+        <svg viewBox="0 0 200 270"><use href="#dress" /><g class="dress__gems" clip-path="url(#clipDress)"></g></svg>
+      </div>
+      <p class="names names--footer" data-names><span class="nm">Fanny</span> <span class="amp">&amp;</span> <span class="nm">Esme</span></p>
+      <p class="footer__text">¡Te esperamos!</p>
+    </footer>
+  </main>
+
+  <!-- Control de música -->
+  <button id="musicBtn" class="music" type="button" aria-label="Reproducir música" hidden>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <script src="js/event-config.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
