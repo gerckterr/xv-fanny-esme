@@ -100,17 +100,6 @@ window.EVENT_CONFIG = {
     reproducirAlAbrir: true,     // inicia al tocar "Abrir invitación"
   },
 
-  /* ---------- EFECTOS DE SONIDO ----------
-     Se generan con el navegador (no requieren archivos).
-     El botón flotante de sonido permite silenciarlos en cualquier momento. */
-  efectosSonido: {
-    activado: true,
-    volumen: 0.6,                // 0 a 1
-    alAbrir: true,               // campanitas mágicas al abrir la invitación
-    alTocarBotones: true,        // "ting" de cristal en los botones
-    alAparecerSecciones: true,   // destello suave al aparecer cada sección
-  },
-
   /* ---------- VISTA PREVIA ----------
      Mientras la fecha esté PENDIENTE, el contador muestra una cuenta
      de demostración (marcada como "Vista previa") para que veas cómo
