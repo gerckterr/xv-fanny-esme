@@ -216,10 +216,10 @@
     </footer>
   </main>
 
-  <!-- Control de música -->
-  <button id="musicBtn" class="music" type="button" aria-label="Reproducir música" hidden>
-    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <!-- Control de sonido (música y efectos) -->
+  <button id="musicBtn" class="music" type="button" aria-label="Silenciar sonido" aria-pressed="false" hidden>
+    <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
   </button>
   <audio id="bgMusic" loop preload="none"></audio>
 

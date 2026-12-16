@@ -275,22 +275,120 @@
   resize();
   requestAnimationFrame(frame);
 
-  /* ---------- Música ---------- */
+  /* ---------- Efectos de sonido (sintetizados con Web Audio) ---------- */
+  const sfxCfg = C.efectosSonido || {};
+  const SFX = (() => {
+    const enabled = sfxCfg.activado !== false;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ctx = null, out = null, muted = false, last = 0;
+    const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32, 2637.02];
+
+    function init() {
+      if (!enabled || !AC) return false;
+      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return true; }
+      ctx = new AC();
+      out = ctx.createGain();
+      out.gain.value = Math.max(0, Math.min(1, sfxCfg.volumen ?? 0.6));
+      // Reverberación sintética para un sonido de salón amplio
+      const len = Math.floor(ctx.sampleRate * 2.4);
+      const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+      }
+      const verb = ctx.createConvolver(); verb.buffer = ir;
+      const wet = ctx.createGain(); wet.gain.value = 0.45;
+      out.connect(ctx.destination); out.connect(verb); verb.connect(wet); wet.connect(ctx.destination);
+      return true;
+    }
+    const ok = () => ctx && !muted && !document.hidden;
+
+    // Campanita tipo celesta: fundamental + parcial metálico que se apaga rápido
+    function bell(f, t, dur = 1.6, gain = 0.18) {
+      [[1, gain, dur], [2.76, gain * 0.35, dur * 0.35], [5.4, gain * 0.12, dur * 0.18]].forEach(([m, g, d]) => {
+        const o = ctx.createOscillator(), v = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f * m;
+        v.gain.setValueAtTime(0.0001, t);
+        v.gain.exponentialRampToValueAtTime(g, t + 0.006);
+        v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(v); v.connect(out); o.start(t); o.stop(t + d + 0.05);
+      });
+    }
+    // Brillo de fondo: ruido filtrado en agudos que crece y se desvanece
+    function shimmer(t, dur = 1.8, gain = 0.06) {
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(3500, t); bp.frequency.exponentialRampToValueAtTime(9000, t + dur);
+      const v = ctx.createGain();
+      v.gain.setValueAtTime(0.0001, t);
+      v.gain.exponentialRampToValueAtTime(gain, t + dur * 0.45);
+      v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(v); v.connect(out); src.start(t); src.stop(t + dur);
+    }
+
+    return {
+      unlock: init,
+      setMuted(m) { muted = m; },
+      get available() { return enabled && !!AC; },
+      open() {
+        if (sfxCfg.alAbrir === false || !init() || !ok()) return;
+        const t = ctx.currentTime + 0.03;
+        shimmer(t, 2.2, 0.07);
+        PENTA.forEach((f, i) => bell(f, t + i * 0.065 + Math.random() * 0.01, 1.4, 0.11));
+        const end = t + PENTA.length * 0.065 + 0.08;
+        [1046.5, 1318.51, 1567.98, 2093].forEach((f, i) => bell(f, end + i * 0.012, 2.6, 0.12));
+      },
+      tap() {
+        if (sfxCfg.alTocarBotones === false || !ok()) return;
+        const t = ctx.currentTime + 0.01;
+        bell(1567.98, t, 0.9, 0.14); bell(2349.32, t + 0.07, 1.1, 0.1);
+      },
+      reveal() {
+        if (sfxCfg.alAparecerSecciones === false || !ok()) return;
+        const now = performance.now();
+        if (now - last < 700) return;
+        last = now;
+        const t = ctx.currentTime + 0.02;
+        const base = 6 + Math.floor(Math.random() * 4);
+        [0, 2, 4].forEach((k, i) => bell(PENTA[Math.min(base + k, PENTA.length - 1)], t + i * 0.09, 1.2, 0.05));
+        shimmer(t, 1, 0.018);
+      },
+    };
+  })();
+
+  // "Ting" al tocar botones y enlaces activos
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".btn, .music");
+    if (b && b.id !== "openBtn" && b.getAttribute("aria-disabled") !== "true" && !b.disabled) SFX.tap();
+  });
+
+  /* ---------- Música y botón de sonido ---------- */
   const music = C.musica || {};
   const audio = $("#bgMusic");
   const musicBtn = $("#musicBtn");
   const hasMusic = !isPending(music.archivo);
+  let soundOn = true;
   if (hasMusic) {
     audio.src = music.archivo;
     audio.volume = Math.max(0, Math.min(1, music.volumen ?? 0.5));
   }
-  function setPlaying(on) {
-    musicBtn.classList.toggle("is-playing", on);
-    musicBtn.setAttribute("aria-label", on ? "Pausar música" : "Reproducir música");
+  function refreshSoundBtn() {
+    musicBtn.classList.toggle("is-muted", !soundOn);
+    musicBtn.classList.toggle("is-playing", soundOn && hasMusic && !audio.paused);
+    musicBtn.setAttribute("aria-pressed", String(!soundOn));
+    musicBtn.setAttribute("aria-label", soundOn ? "Silenciar sonido" : "Activar sonido");
   }
+  audio.addEventListener("play", refreshSoundBtn);
+  audio.addEventListener("pause", refreshSoundBtn);
   musicBtn.addEventListener("click", () => {
-    if (audio.paused) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    else { audio.pause(); setPlaying(false); }
+    soundOn = !soundOn;
+    SFX.setMuted(!soundOn);
+    if (soundOn) { SFX.unlock(); if (hasMusic) audio.play().catch(() => {}); }
+    else if (hasMusic) audio.pause();
+    refreshSoundBtn();
   });
 
   /* ---------- Animación al desplazarse ---------- */
@@ -298,7 +396,12 @@
     const els = $$(".reveal");
     if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach((e) => e.classList.add("in-view")); return; }
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in-view");
+        io.unobserve(e.target);
+        if (e.target.matches(".section__title, .godparents__card, .venue, .photo")) SFX.reveal();
+      });
     }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
     els.forEach((e) => io.observe(e));
   }
@@ -307,16 +410,17 @@
   const welcome = $("#welcome");
   const main = $("#invitation");
   $("#openBtn").addEventListener("click", () => {
+    SFX.unlock();
+    SFX.open();
     welcome.classList.add("is-opening");
     main.setAttribute("aria-hidden", "false");
     main.classList.add("is-visible");
     document.body.classList.remove("is-locked");
     window.scrollTo(0, 0);
     setTimeout(initReveal, 650);
-    if (hasMusic) {
-      musicBtn.hidden = false;
-      if (music.reproducirAlAbrir !== false) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
+    if (hasMusic || SFX.available) musicBtn.hidden = false;
+    if (hasMusic && music.reproducirAlAbrir !== false) audio.play().catch(() => {});
+    refreshSoundBtn();
     setTimeout(() => { welcome.style.display = "none"; }, 1800);
   });
 })();

@@ -36,6 +36,8 @@ Abre `js/event-config.js` y reemplaza cada `"PENDIENTE"` por el dato real. Lo qu
 
 **Música:** copia un `.mp3` en `assets/audio/` y escribe su ruta en `musica.archivo`. El botón flotante solo aparece si hay música. Los navegadores únicamente permiten sonido después de que el invitado toca la pantalla, por eso inicia al tocar “Abrir invitación”. Usa música de la que tengas derecho de uso.
 
+**Efectos de sonido:** campanitas al abrir, un "ting" en los botones y un destello suave al aparecer cada sección. Se generan en el navegador (no hay archivos de audio) y se configuran en `efectosSonido`. El botón flotante silencia música y efectos a la vez. En iPhone no se oyen si el interruptor lateral está en modo silencio.
+
 **Contador:** mientras la fecha esté pendiente se muestra una cuenta de demostración marcada como “Vista previa”. Cambia `vistaPrevia: false` si prefieres que diga solo “Fecha por confirmar”. El día del evento, el contador se reemplaza por `evento.mensajeDiaDelEvento`.
 
 ## 2. Vista previa para WhatsApp
